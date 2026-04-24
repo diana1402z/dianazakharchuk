@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowerShop - Замовлення квітів</title>
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --dark-color: #2d3436;
+            --light-color: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            background-color: var(--light-color);
+        }
+
+        header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .author-info {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            padding: 2rem 5%;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+        }
+
+        /* Галерея товарів */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .btn-select {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-select.selected {
+            background: var(--dark-color);
+        }
+
+        /* Кошик */
+        .cart-summary {
+            background: white;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid var(--secondary-color);
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .section {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><strong>FlowerShop</strong></div>
+    <div class="author-info" id="top-author">Виконавець: Діана Захарчук, група [Ваша група]</div>
+    <nav>
+        <a href="#" onclick="showSection('home')">Головна</a>
+        <a href="#" onclick="showSection('catalog')">Каталог</a>
+        <a href="#" onclick="showSection('about')">Про нас</a>
+    </nav>
+</header>
+
+<div id="home" class="section active">
+    <div class="hero">
+        <h1>Створюємо настрій вашим близьким</h1>
+        <p>Найкращі букети з доставкою по місту</p>
+        <p>Автор проєкту: Діана Захарчук</p>
+    </div>
+</div>
+
+<div id="catalog" class="section">
+    <div class="container">
+        <h2>Галерея наших квітів</h2>
+        <div class="gallery">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=300&q=80" class="product-img">
+                <h3>Троянда "Класік"</h3>
+                <p class="price">500 грн</p>
+                <button class="btn-select" onclick="toggleProduct(this, 500)">Обрати</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1525310212502-645185d08b52?auto=format&fit=crop&w=300&q=80" class="product-img">
+                <h3>Весняний мікс</h3>
+                <p class="price">750 грн</p>
+                <button class="btn-select" onclick="toggleProduct(this, 750)">Обрати</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=300&q=80" class="product-img">
+                <h3>Королівська Лілія</h3>
+                <p class="price">600 грн</p>
+                <button class="btn-select" onclick="toggleProduct(this, 600)">Обрати</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0fab?auto=format&fit=crop&w=300&q=80" class="product-img">
+                <h3>Гіпсофіла в коробці</h3>
+                <p class="price">900 грн</p>
+                <button class="btn-select" onclick="toggleProduct(this, 900)">Обрати</button>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Підсумок вашого замовлення</h3>
+            <p>Обрано товарів: <span id="count">0</span></p>
+            <h2 style="color: var(--primary-color)">Разом до сплати: <span id="total-price">0</span> грн</h2>
+        </div>
+    </div>
+</div>
+
+<div id="about" class="section">
+    <div class="container" style="max-width: 800px; margin: auto;">
+        <h2>Про нас</h2>
+        <p>Ми працюємо на ринку флористики вже понад 5 років. Цей сайт розроблено в межах навчальної роботи.</p>
+        <p><strong>Розробник:</strong> Діана Захарчук</p>
+        <p><strong>Група:</strong> [Вкажіть номер вашої групи]</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Всі права захищені</p>
+    <p>Сайт створила: <strong>Діана Захарчук</strong></p>
+    <p>Група: <strong>[Ваша група]</strong></p>
+</footer>
+
+<script>
+    // Логіка підрахунку суми
+    let total = 0;
+    let selectedCount = 0;
+
+    function toggleProduct(button, price) {
+        if (button.classList.contains('selected')) {
+            // Видаляємо з кошика
+            button.classList.remove('selected');
+            button.innerText = 'Обрати';
+            total -= price;
+            selectedCount--;
+        } else {
+            // Додаємо до кошика
+            button.classList.add('selected');
+            button.innerText = 'Обрано ✓';
+            total += price;
+            selectedCount++;
+        }
+
+        // Оновлення значень на екрані
+        document.getElementById('total-price').innerText = total;
+        document.getElementById('count').innerText = selectedCount;
+    }
+
+    // Логіка перемикання сторінок (секцій)
+    function showSection(sectionId) {
+        // Приховати всі секції
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        // Показати обрану
+        document.getElementById(sectionId).classList.add('active');
+        
+        // Прокрутка вгору
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
